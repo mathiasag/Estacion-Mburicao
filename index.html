@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="es-PY">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#19315e">
+  <meta name="description" content="Proyecto 4 de Ingeniería Mecatrónica, FIUNA. Estación de monitoreo del arroyo Mburicaó con radar FM02B.">
+  <title>Estación Mburicaó · Proyecto 4</title>
+  <link rel="stylesheet" href="sensia.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="monitoreo.css">
+  <script src="sensia-portada.js" defer></script>
+  <script src="diagramas.js" defer></script>
+  <script src="desafio.js" defer></script>
+  <script src="app.js" defer></script>
+  <script src="radar.js" defer></script>
+  <script src="registro.js" defer></script>
+  <script src="lecturas.js" defer></script>
+  <script src="assets/chart.umd.min.js" defer></script>
+  <script src="monitoreo.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#presentacion">Ir a la presentación</a>
+  <div class="shell">
+    <header class="site-header">
+      <a class="brand" href="#inicio">
+        <span class="brand-symbol" aria-hidden="true">≋</span>
+        <span><strong>Mburicaó</strong><small>Proyecto 4</small></span>
+      </a>
+      <nav aria-label="Diapositivas" class="main-nav">
+        <a href="#inicio">Inicio</a><a href="#contexto">El desafío</a><a href="#sistema">Sistema</a>
+        <a href="#estacion">Estación</a><a href="#esquema">Esquema</a><a href="#radares">Radares</a><a href="#montaje">Montaje</a>
+        <a href="#registro">Registro</a><a href="#visualizacion">Visualización</a><a href="#en-vivo">En vivo</a>
+        <a href="#resultados">Resultados</a>
+      </nav>
+      <img class="faculty" src="assets/fiuna.png" alt="Facultad de Ingeniería de la Universidad Nacional de Asunción">
+    </header>
+
+    <main id="presentacion" tabindex="-1">
+      <section class="slide" id="inicio" aria-labelledby="title">
+        <div class="wrap cover-wrap">
+          <div class="section-head cover-head">
+            <div><p class="eyebrow"><span class="dot"></span> Proyecto 4 · Ingeniería Mecatrónica · FIUNA</p>
+              <h1 id="title">Sistema de adquisición y <em>monitoreo de nivel de agua</em></h1></div>
+            <p>El radar FM02B mide la distancia al agua y su velocidad superficial. La estación registra cada lectura y el tablero permite seguir las mediciones.</p>
+          </div>
+          <figure class="unified-illustration">
+            <svg id="data-pipeline" role="img" aria-label="La estación sobre el arroyo envía las lecturas a GitHub y el tablero de GitHub Pages permite consultarlas."></svg>
+          </figure>
+          <div class="cover-footer"><span>Mathias Aguilar · Héctor Velázquez · Mauricio Tullo</span><a class="text-action" href="#en-vivo">Ver monitoreo en vivo <span aria-hidden="true">→</span></a></div>
+        </div>
+      </section>
+
+<section class="slide" id="contexto" aria-labelledby="title-mburicao" hidden><div class="wrap">
+<div class="section-head"><div><span class="eyebrow">El desafío</span><h2 id="title-mburicao">Un cauce que atraviesa<br><em>vidas reales.</em></h2></div><p>Lluvias intensas, una ciudad impermeable<br>y comunidades expuestas a crecidas rápidas.</p></div>
+<div class="territory-layout"><svg id="flood-link" class="flood-link" aria-hidden="true"><defs><marker id="flood-arrowhead" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0L9 4.5L0 9Z" fill="#0968d6"/></marker></defs><path id="flood-link-line" marker-end="url(#flood-arrowhead)"/></svg><div class="map-block"><div class="map-topline"><span>MBURICAÓ · ASUNCIÓN</span><span class="map-label">Referencia histórica</span></div><div class="map-canvas"><img src="assets/mapa.webp" alt="Mapa histórico del Mburicaó con la zona crítica, cuatro puntos de inundación y estaciones del estudio"><svg class="map-stream" viewBox="0 0 865 865" aria-hidden="true"><path d="M205 690L167 651L142 595L119 550L108 512L126 459L158 415L163 356L147 310L132 260L97 203L83 149"/></svg><button class="map-point" style="--x:15;--y:28" data-point="0" aria-label="Ver inundación en punto 1">1</button><button class="map-point" style="--x:31.5;--y:49.6" data-point="1" aria-label="Ver inundación en punto 2">2</button><button class="map-point" style="--x:28;--y:56.3" data-point="2" aria-label="Ver inundación en punto 3">3</button><button class="map-point" style="--x:2.5;--y:67" data-point="3" aria-label="Ver inundación en punto 4">4</button></div><p class="caption">Las estaciones del mapa pertenecen al estudio histórico.<br>No representan la red actual.</p></div>
+<div class="territory-story"><div class="territory-metrics"><div><strong>+16 <small>km</small></strong><span>de recorrido urbano</span></div><div><strong>7</strong><span>barrios en su entorno</span></div></div><div class="flood-evidence"><div class="duotone flood-photo" id="flood-photo"></div><div class="flood-meta"><span class="tiny-label">IMPACTO EN EL TERRITORIO</span><h3 id="flood-title"></h3><p>Fotografías reales facilitadas por el equipo.</p><div class="photo-dots" aria-label="Elegir foto de inundación"></div></div></div><div class="cause-list"><div><span aria-hidden="true">▥</span><p><b>Infraestructura insuficiente</b><small>Una capacidad que necesita crecer.</small></p></div><div><span aria-hidden="true">≋</span><p><b>Lluvias extremas</b><small>El nivel puede cambiar con rapidez.</small></p></div><div><span aria-hidden="true">▦</span><p><b>Urbanización impermeable</b><small>Menos infiltración, más escorrentía.</small></p></div></div></div></div>
+</div></section>
+
+      <section class="slide" id="sistema" aria-labelledby="sistema-titulo" hidden>
+        <div class="wrap">
+          <div class="section-head">
+            <div><p class="eyebrow">Sistema</p><h2 id="sistema-titulo">Del radar a la página<br><em>de monitoreo</em></h2></div>
+            <p>La estación guarda cada lectura en la microSD y la envía a GitHub. La página de monitoreo en GitHub Pages consulta esos datos y actualiza los gráficos.</p>
+          </div>
+          <figure class="architecture-figure system-figure">
+            <svg id="flujo-redes" role="img" aria-label="El radar FM02B se conecta a la estación por RS-485. La estación envía las lecturas a GitHub y el tablero de GitHub Pages las muestra en gráficos."></svg>
+          </figure>
+        </div>
+      </section>
+
+      <section class="slide" id="estacion" aria-labelledby="estacion-titulo" hidden>
+        <div class="wrap">
+          <div class="section-head">
+            <div><p class="eyebrow">Estación</p><h2 id="estacion-titulo">Arquitectura <em>de la estación</em></h2></div>
+            <p>Dos transceptores RS-485 enlazan la PCB con el radar y el módem. La UPS entrega 5 V a la PCB y 12 V a los dos equipos externos.</p>
+          </div>
+          <figure class="architecture-figure station-figure">
+            <svg id="arquitectura-estacion" role="img" aria-label="PCB con ESP32-S3, reloj DS3231M con pila, microSD y dos transceptores RS-485 a TTL, uno para el radar y otro para el módem. La UPS alimenta la PCB a 5 V y el radar y el módem a 12 V."></svg>
+          </figure>
+        </div>
+      </section>
+
+      <section class="slide" id="esquema" aria-labelledby="esquema-titulo" hidden>
+        <div class="wrap">
+          <div class="section-head">
+            <div><p class="eyebrow">Esquema</p><h2 id="esquema-titulo">Esquemas <em>electrónicos de la PCB</em></h2></div>
+            <p>Los esquemas muestran cómo se alimenta la placa y cómo el ESP32-S3 se conecta al reloj, la microSD, el puerto USB-C y los equipos RS-485.</p>
+          </div>
+          <div class="circuit-gallery">
+            <figure>
+              <button class="zoom" data-photo="assets/circuito-alimentacion.png" type="button"><img src="assets/circuito-alimentacion.png" alt="Esquemático de Alimentación"><span aria-hidden="true">↗</span></button>
+              <figcaption><strong>Alimentación</strong><small>Regulación a 3,3 V con AMS1117.</small></figcaption>
+            </figure>
+            <figure>
+              <button class="zoom" data-photo="assets/circuito-esp32.png" type="button"><img src="assets/circuito-esp32.png" alt="Esquemático de ESP32-S3"><span aria-hidden="true">↗</span></button>
+              <figcaption><strong>ESP32-S3</strong><small>Microcontrolador, pulsadores e indicadores.</small></figcaption>
+            </figure>
+            <figure>
+              <button class="zoom" data-photo="assets/circuito-rtc.png" type="button"><img src="assets/circuito-rtc.png" alt="Esquemático de Reloj DS3231M"><span aria-hidden="true">↗</span></button>
+              <figcaption><strong>Reloj DS3231M</strong><small>Fecha y hora mediante I²C.</small></figcaption>
+            </figure>
+            <figure>
+              <button class="zoom" data-photo="assets/circuito-microsd.png" type="button"><img src="assets/circuito-microsd.png" alt="Esquemático de microSD"><span aria-hidden="true">↗</span></button>
+              <figcaption><strong>microSD</strong><small>Registro local mediante SPI.</small></figcaption>
+            </figure>
+            <figure>
+              <button class="zoom" data-photo="assets/circuito-usbc.png" type="button"><img src="assets/circuito-usbc.png" alt="Esquemático de USB-C"><span aria-hidden="true">↗</span></button>
+              <figcaption><strong>USB-C</strong><small>Entrada de 5 V y conexión de datos.</small></figcaption>
+            </figure>
+            <figure>
+              <button class="zoom" data-photo="assets/circuito-rs485.png" type="button"><img src="assets/circuito-rs485.png" alt="Esquemático de Transceptor TTL–RS-485"><span aria-hidden="true">↗</span></button>
+              <figcaption><strong>Transceptor TTL–RS-485</strong><small>Adaptación de UART al par diferencial A/B.</small></figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide" id="radares" aria-labelledby="radares-titulo" hidden>
+        <div class="wrap">
+          <div class="section-head mount-head">
+            <div><p class="eyebrow">Sensores de la estación</p><h2 id="radares-titulo">Radar anterior <em>vs Radar actual</em></h2></div>
+            <p>Ambos miden el nivel sin contacto. El radar anterior mide a mayor distancia y el actual también mide la velocidad superficial.</p>
+          </div>
+          <table class="radar-comparison" aria-label="Comparación de los radares según sus manuales">
+            <thead><tr><td></td><th scope="col">Radar de nivel de 80&nbsp;GHz</th><th scope="col">FM02B</th></tr></thead>
+            <tbody>
+              <tr class="radar-images">
+                <th scope="row">Diseño</th>
+                <td><button class="zoom" data-photo="assets/radar-p3-dibujo.webp" type="button"><img src="assets/radar-p3-dibujo.webp" width="1536" height="1024" alt="Dibujo del radar anterior con cuerpo cilíndrico, rosca y antena de lente"><span aria-hidden="true">↗</span></button></td>
+                <td><button class="zoom" data-photo="assets/fm02b-sin-conector.webp" type="button"><img src="assets/fm02b-sin-conector.webp" width="1536" height="1024" alt="Dibujo del FM02B con una antena inferior de nivel y otra inclinada de velocidad"><span aria-hidden="true">↗</span></button></td>
+              </tr>
+              <tr><th scope="row">Frecuencia de nivel</th><td>76–81 GHz</td><td>80 GHz</td></tr>
+              <tr><th scope="row">Rango de distancia</th><td><strong>0,1–65 m</strong></td><td><strong>0,1–40 m</strong></td></tr>
+              <tr><th scope="row">Exactitud de nivel</th><td>±3 mm</td><td>±3 mm</td></tr>
+              <tr><th scope="row">Haz de nivel</th><td>6°</td><td>14°</td></tr>
+              <tr><th scope="row">Velocidad superficial</th><td>Solo nivel</td><td><strong>24 GHz</strong> · 0,05–20 m/s</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="slide" id="montaje" aria-labelledby="montaje-titulo" hidden>
+        <div class="wrap">
+          <div class="section-head mount-head">
+            <div><p class="eyebrow">Montaje</p><h2 id="montaje-titulo">La estación <em>completa</em></h2></div>
+            <p>El gabinete está sobre un poste dentro de la casilla. El perfil cruza el muro a 90° y se apoya sobre una placa abulonada al concreto.</p>
+          </div>
+          <div class="assembly-views">
+            <figure class="assembly-main">
+              <button class="zoom radar-scene" type="button" data-photo="assets/radar-instalacion-arroyo-muro.webp" title="Ampliar la ilustración animada">
+                <img src="assets/radar-instalacion-arroyo-muro.webp" width="1536" height="1024" alt="Casilla con el gabinete y el cercado sobre el muro azul continuo que linda con el arroyo. La animación muestra los haces de nivel y velocidad, la crecida y la corriente.">
+                <canvas class="radar-overlay" width="1536" height="1024" aria-hidden="true"></canvas>
+              </button>
+              <figcaption>
+                <dl class="radar-principles">
+                  <div class="radar-level">
+                    <dt>Nivel del agua · 80 GHz</dt>
+                    <dd>El haz vertical mide la distancia al agua por su eco. El nivel es la altura del radar sobre la referencia menos esa distancia.</dd>
+                  </div>
+                  <div class="radar-speed">
+                    <dt>Velocidad superficial · 24 GHz</dt>
+                    <dd>El haz inclinado mide el cambio de frecuencia del eco por efecto Doppler y lo convierte en velocidad superficial.</dd>
+                  </div>
+                </dl>
+              </figcaption>
+            </figure>
+            <div class="assembly-gallery">
+              <div class="view-selector" id="montaje-vistas" role="group" aria-label="Vistas del montaje">
+                <button type="button" aria-pressed="true" aria-controls="montaje-fotos">Estaciones instaladas</button>
+                <button type="button" aria-pressed="false" aria-controls="montaje-cad">SolidWorks</button>
+              </div>
+              <div id="montaje-fotos">
+                <figure>
+                  <button class="zoom" type="button" data-photo="assets/Sil.jpeg" aria-label="Ampliar foto de la estación SIL">
+                    <img src="assets/Sil.jpeg" width="3000" height="4000" alt="Gabinete de la estación SIL fijado a un poste junto al cercado del arroyo.">
+                    <span aria-hidden="true">↗</span>
+                  </button>
+                  <figcaption>Estación SIL</figcaption>
+                </figure>
+                <figure>
+                  <button class="zoom" type="button" data-photo="assets/Masi.jpeg" aria-label="Ampliar foto de la estación MASI">
+                    <img src="assets/Masi.jpeg" width="1200" height="1600" alt="Gabinete de la estación MASI sobre un soporte metálico junto al cauce.">
+                    <span aria-hidden="true">↗</span>
+                  </button>
+                  <figcaption>Estación MASI</figcaption>
+                </figure>
+              </div>
+              <div class="assembly-cad" id="montaje-cad" hidden>
+                <figure class="assembly-cad-overview">
+                  <button class="zoom" type="button" data-photo="assets/solidworks-conjunto.webp"><img src="assets/solidworks-conjunto.webp" alt="Captura de SolidWorks del ensamble completo con el gabinete en el poste, el anclaje y el radar al extremo del perfil"><span aria-hidden="true">↗</span></button>
+                  <figcaption>Vista general del modelo</figcaption>
+                </figure>
+                <div class="assembly-cad-details">
+                  <figure>
+                    <button class="zoom" type="button" data-photo="assets/solidworks-gabinete.webp"><img src="assets/solidworks-gabinete.webp" alt="Vista isométrica de SolidWorks del gabinete con la placa, la UPS y el módem colocados"><span aria-hidden="true">↗</span></button>
+                    <figcaption>Gabinete abierto</figcaption>
+                  </figure>
+                  <figure>
+                    <button class="zoom" type="button" data-photo="assets/solidworks-radar-montado.webp"><img src="assets/solidworks-radar-montado.webp" alt="Detalle en SolidWorks del radar sujeto al extremo del perfil mediante su soporte articulado"><span aria-hidden="true">↗</span></button>
+                    <figcaption>Radar y soporte</figcaption>
+                  </figure>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide" id="registro" aria-labelledby="registro-titulo" hidden>
+        <div class="wrap">
+          <div class="section-head registro-head">
+            <div><p class="eyebrow">Registro</p><h2 id="registro-titulo">Cómo se registran <em>las lecturas</em></h2></div>
+            <p>Tomá una lectura con distintas combinaciones de red móvil y WiFi. Si alguna conexión está activa, la lectura se envía. Si las dos están sin red, queda pendiente en la microSD.</p>
+          </div>
+          <div class="registro-layout">
+            <div class="registro-controls">
+              <button type="button" class="registro-switch" data-red="movil" aria-pressed="false">
+                <span class="registro-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="currentColor">
+                    <rect x="4" y="14" width="4" height="6" rx="1"/>
+                    <rect x="10" y="9" width="4" height="11" rx="1"/>
+                    <rect x="16" y="4" width="4" height="16" rx="1"/>
+                  </svg>
+                </span>
+                <span class="switch-copy"><strong>Red móvil</strong><span class="network-action">Cortar conexión</span></span>
+                <span class="switch-state">Activa</span>
+              </button>
+              <button type="button" data-red="wifi" class="registro-switch" aria-pressed="false">
+                <span class="registro-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                    <path d="M3 8.5a14 14 0 0 1 18 0M6.5 12a8.5 8.5 0 0 1 11 0M10 15.5a3 3 0 0 1 4 0"/>
+                    <circle cx="12" cy="19" r="1" fill="currentColor" stroke="none"/>
+                    <path class="icon-slash" d="m3 3 18 18"/>
+                  </svg>
+                </span>
+                <span class="switch-copy"><strong>WiFi</strong><span class="network-action">Cortar conexión</span></span>
+                <span class="switch-state">Activo</span>
+              </button>
+              <button type="button" id="cambiar-sensor" class="registro-switch" aria-pressed="false">
+                <span class="registro-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+                    <path d="M8 7V4h8v3M8 15.5a6 6 0 0 0 8 0M5.5 18a10 10 0 0 0 13 0"/>
+                    <rect x="4" y="7" width="16" height="5.5" rx="2"/>
+                    <path class="icon-slash" d="m3 3 18 18"/>
+                  </svg>
+                </span>
+                <span class="switch-copy"><strong>Radar</strong><span id="accion-sensor">Simular falla</span></span>
+                <span id="estado-sensor" class="switch-state">Operativo</span>
+              </button>
+              <button type="button" id="registro-energia" class="registro-switch" aria-pressed="false">
+                <span class="registro-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+                    <path d="M13 3 5 14h6l-1 7 9-11h-6z"/>
+                  </svg>
+                </span>
+                <span class="switch-copy"><strong>Energía</strong><span id="accion-energia">Cortar alimentación</span></span>
+                <span id="estado-energia" class="switch-state" data-active="true">Activa</span>
+              </button>
+              <div class="registro-actions">
+                <button type="button" id="medir" class="button registro-capture">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="2"/>
+                    <path d="M12 2v3.5M12 18.5V22M2 12h3.5M18.5 12H22"/>
+                  </svg>
+                  Tomar lectura
+                </button>
+                <button type="button" id="reiniciar" class="registro-reset" title="Reiniciar simulación" aria-label="Reiniciar simulación">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M4 10a8 8 0 1 1 1.3 6.4M4 5v5h5"/>
+                  </svg>
+                </button>
+              </div>
+              <button type="button" id="simular-crecida" class="button outline">Simular crecida completa <span aria-hidden="true">↗</span></button>
+              <dl class="registro-counts" aria-label="Estado de la microSD">
+                <div><dt>Guardadas en microSD</dt><dd id="guardadas">1</dd></div>
+                <div><dt>Pendientes de envío</dt><dd id="pendientes">0</dd></div>
+              </dl>
+            </div>
+            <div class="server-preview">
+              <div class="preview-transport">
+                <svg id="flujo-registro" role="img" aria-label="El router WiFi está a la izquierda del gabinete abierto y el radar FM02B a la derecha. Dentro están la placa, el módem y la UPS. Los equipos inactivos se muestran en rojo. Las luces de la UPS indican energía de red y funcionamiento."></svg>
+                <p id="registro-respaldo"></p>
+                <p id="registro-mensaje" role="status"></p>
+              </div>
+              <div class="server-table" tabindex="0" role="region" aria-label="Tabla de registros del servidor">
+                <table>
+                  <caption><strong>Servidor · Tabla Masi</strong><span>Simulación</span></caption>
+                  <thead><tr><th scope="col">id</th><th scope="col">timestamp</th><th scope="col">nivel</th><th scope="col">created_at</th><th scope="col">estado</th></tr></thead>
+                  <tbody id="registro-filas"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+          <dl class="registro-legend">
+            <div><dt class="status-code status-ok">OK</dt><dd>Lectura válida recibida a tiempo.</dd></div>
+            <div><dt class="status-code status-falla">FALLA_SENSOR</dt><dd>El sensor no entregó una lectura válida.</dd></div>
+            <div><dt class="status-code status-recuperado">RECUPERADO</dt><dd>Lectura válida recibida con más de 120 s de retraso.</dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="slide" id="visualizacion" aria-labelledby="visualizacion-titulo" hidden>
+        <div class="wrap">
+          <div class="section-head visualization-head">
+            <div><p class="eyebrow">Visualización</p><h2 id="visualizacion-titulo">Del registro <em>a la pantalla</em></h2></div>
+            <p>Referencias del proyecto de investigación. Para ver las mediciones del radar de P4, abrí <a href="#en-vivo">En vivo</a>.</p>
+          </div>
+          <div id="visual-real">
+            <div class="visualization-gallery">
+              <figure class="visualization-card">
+                <button class="zoom" type="button" data-photo="assets/visualizacion-mburicao.webp"><img src="assets/visualizacion-mburicao.webp" alt="Panel de Monitoreo Mburicaó con nivel medido, pronóstico y lluvia durante la crecida del 3 de octubre de 2026"><span aria-hidden="true">↗</span></button>
+                <figcaption><div><h3>Monitoreo Mburicaó</h3><p>Crecida del 3 de octubre de 2026.</p></div>
+                  <a class="text-action" href="https://mburicaocastai.github.io/v1/" target="_blank" rel="noopener noreferrer">Abrir monitoreo <span aria-hidden="true">↗</span></a>
+                </figcaption>
+              </figure>
+              <figure class="visualization-card">
+                <button class="zoom" type="button" data-photo="assets/visualizacion-servidor-completa.webp"><img src="assets/visualizacion-servidor.webp" alt="Tabla Masi del servidor con las columnas id, timestamp, nivel, created_at y estado"><span aria-hidden="true">↗</span></button>
+                <figcaption><div><h3>Servidor · Tabla Masi</h3><p>Lecturas recibidas con sus horas de medición e inserción.</p></div></figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide" id="en-vivo" aria-labelledby="en-vivo-titulo" hidden>
+        <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+          <defs>
+            <g id="regla-agua">
+              <path d="M4 15V2h7v13M4 6h3m-3 4h2m10-5 2-2 2 2m-2-2v11m-2-2 2 2 2-2"/>
+              <path d="M2 17q2.5-2 5 0t5 0 5 0 5 0M2 21q2.5-2 5 0t5 0 5 0 5 0"/>
+            </g>
+            <g id="corriente-agua">
+              <path d="M3 6h18m-4-4 4 4-4 4M2 13q2.5-2 5 0t5 0 5 0 5 0M2 18q2.5-2 5 0t5 0 5 0 5 0"/>
+            </g>
+          </defs>
+        </svg>
+        <div class="wrap">
+          <div class="monitoreo-barra">
+            <div class="view-selector" role="group" aria-label="Fuente de mediciones" id="monitoreo-vistas">
+              <button type="button" data-vista="web" aria-pressed="true">Estación SIL</button>
+              <button type="button" data-vista="local" aria-pressed="false">Ensayo guardado</button>
+            </div>
+            <a class="text-action" href="https://hecvelaz.github.io/Sistema-de-adquisicion-y-monitoreo-de-nivel-P4/" target="_blank" rel="noopener noreferrer">Abrir GitHub Pages <span aria-hidden="true">↗</span></a>
+          </div>
+          <section id="resumen" class="card">
+            <div class="copy">
+              <div class="eyebrow" id="sensor-label">Radar FM02B · SIL</div>
+              <h2 id="en-vivo-titulo">Estación Mburicaó</h2>
+              <p class="row location" id="sensor-location"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0M15 10a3 3 0 1 1 -6 0 3 3 0 1 1 6 0"/></svg> Colegio San Ignacio de Loyola · Asunción</p>
+              <div class="row date"><span id="status" role="status">Consultando GitHub…</span><span id="last"></span></div>
+              <div class="values">
+                <div><div class="row"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#regla-agua"/></svg> Distancia<span class="desktop">al agua</span></div><b><span id="distance">—</span> <small>m</small></b></div>
+                <div><div class="row"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#corriente-agua"/></svg> Velocidad</div><b><span id="speed">—</span> <small>m/s</small></b></div>
+                <div><div class="row"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20v-3m5.3 3v-8m5.3 8V8M20 20V3"/></svg> Señal</div><b><span id="signal">—</span> <small>dB</small></b></div>
+              </div>
+            </div>
+            <figure class="scene">
+              <img src="assets/radar-instalacion-arroyo-muro.webp" width="1536" height="1024" alt="Esquema de la estación con el radar suspendido sobre el arroyo.">
+            </figure>
+          </section>
+          <div id="measurements" hidden>
+            <section id="graficos">
+              <div class="tools pair">
+                <div><h3>Histórico de mediciones</h3><p id="dates">Hora de Asunción</p></div>
+                <div class="actions row">
+                  <div class="picker row" role="group" aria-label="Intervalo del histórico">
+                    <button data-hours="1" hidden>1 h</button>
+                    <button data-hours="6" hidden>6 h</button>
+                    <button data-hours="24" aria-pressed="true">24 h</button>
+                    <button data-hours="168" aria-pressed="false">7 días</button>
+                    <button data-hours="720" aria-pressed="false">30 días</button>
+                  </div>
+                  <button class="row" aria-label="Descargar CSV del período completo" title="Descargar CSV del período completo" id="csv" disabled><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg> <span class="desktop">Descargar</span> CSV</button>
+                </div>
+              </div>
+              <template id="zoom-controls">
+                <div class="chart-controls" role="group" aria-label="Zoom de ambos gráficos">
+                  <button type="button" data-zoom="out" title="Alejar" aria-label="Alejar"><svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+                  <button type="button" data-zoom="in" title="Acercar" aria-label="Acercar"><svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+                  <button type="button" data-zoom="reset" title="Ver todo el período" aria-label="Restablecer zoom"><svg class="icon" viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8"/></svg></button>
+                </div>
+              </template>
+              <div class="plots">
+                <article class="card plot" style="--color:var(--blue);--tint:#eaf3ff">
+                  <div class="pair"><h3 class="row"><i class="symbol"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#regla-agua"/></svg></i><span>Distancia al agua <small>(m)</small></span></h3></div>
+                  <div class="graph"><canvas id="depthChart" role="img" aria-label="Distancia al agua en metros"></canvas></div>
+                  <div class="stats" id="depthStats"></div>
+                </article>
+                <article class="card plot" style="--color:var(--teal);--tint:#e3faf5">
+                  <div class="pair"><h3 class="row"><i class="symbol"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#corriente-agua"/></svg></i><span>Velocidad superficial <small>(m/s)</small></span></h3></div>
+                  <div class="graph"><canvas id="flowChart" role="img" aria-label="Velocidad superficial en metros por segundo"></canvas></div>
+                  <div class="stats" id="flowStats"></div>
+                </article>
+              </div>
+              <p class="plot-help">Usá + y − para ajustar el zoom. Arrastrá para recorrer ambos gráficos.</p>
+              <div class="availability card">
+                <div class="pair"><h3 id="period">Registros por hora</h3>
+                  <div class="row legend"><span><i class="good"></i>Lecturas válidas</span><span><i class="error"></i>Con fallas</span><span><i class="empty"></i>Sin registros</span></div>
+                </div>
+                <div id="strip"></div><div class="pair" id="ticks"></div>
+              </div>
+            </section>
+            <section class="details" id="ultimas-lecturas">
+              <article class="card"><h3>Últimas lecturas</h3>
+                <table><thead><tr><th>Fecha y hora</th><th>Distancia</th><th>Velocidad</th><th>Señal</th><th class="desktop">Radar</th></tr></thead><tbody id="rows"></tbody></table>
+              </article>
+              <article class="card"><h3>Calidad de las lecturas</h3>
+                <div class="quality row">
+                  <div class="ring"><div><b id="ratio">—</b>válidas</div></div>
+                  <div class="counts">
+                    <div class="pair"><span><i class="good"></i>Válidas</span><b id="valid">—</b></div>
+                    <div class="pair"><span><i class="error"></i>Con fallas</span><b id="faults">—</b></div>
+                    <div class="pair">Total recibido<b id="total">—</b></div>
+                  </div>
+                </div>
+                <p class="quality-note">Porcentaje calculado sobre los registros recibidos.</p>
+              </article>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide" id="resultados" aria-labelledby="resultados-titulo" hidden>
+        <div class="wrap">
+          <div class="section-head outcomes-head">
+            <div><p class="eyebrow">Pruebas de laboratorio</p><h2 id="resultados-titulo">Resultados <em>y Conclusiones</em></h2></div>
+            <p>Los ensayos verificaron la adquisición, el registro local y la recuperación de lecturas tras un corte de internet.</p>
+          </div>
+          <div class="outcomes-grid">
+            <figure class="outcome-card">
+              <figcaption><h3>Operación continua</h3><p>17 h 50 min en banco, con una medición cada 5 min.</p></figcaption>
+              <svg id="resultado-continuidad" role="img" aria-label="La estación adquirió 215 lecturas, la web publicó 213 y las otras dos quedaron registradas en microSD."></svg>
+            </figure>
+            <figure class="outcome-card">
+              <figcaption><h3>Recuperación tras un corte de WiFi</h3><p>La versión que enviaba solo por WiFi recuperó las 7 lecturas pendientes.</p></figcaption>
+              <svg id="resultado-corte" role="img" aria-label="Durante el corte de internet se acumularon siete lecturas en microSD. Al volver la conexión se recuperaron las siete y la cola se vació en 96 segundos."></svg>
+              <p class="fine outcome-note">En un ensayo aparte, el servidor confirmó un envío por GPRS en <strong>3,9 s</strong>.</p>
+            </figure>
+          </div>
+          <div class="outcomes-summary">
+            <div class="conclusion">
+              <h3>Conclusión</h3>
+              <p>El prototipo midió, guardó y transmitió las lecturas en banco. Antes de probar el radar en el arroyo, queda comprobar la exactitud sobre agua y repetir los cortes de red y energía.</p>
+            </div>
+            <figure class="deployment">
+              <figcaption>
+                <h3>2 estaciones en funcionamiento</h3>
+                <p>SIL y MASI usan el hardware desarrollado.</p>
+              </figcaption>
+              <svg id="estaciones-operativas" role="img" aria-label="Estaciones SIL y MASI en funcionamiento con el hardware desarrollado."></svg>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+    </main>
+    <footer class="site-footer">
+      <button type="button" class="page-prev" id="anterior"><span aria-hidden="true">←</span> <span id="anterior-nombre">Anterior</span></button>
+      <div class="pagination">
+        <span id="counter" aria-live="polite"></span><progress id="progress" max="11" value="1" aria-label="Avance de la presentación"></progress>
+        <button type="button" id="pantalla" aria-label="Pantalla completa" title="Pantalla completa (F)">⛶</button>
+      </div>
+      <button type="button" class="page-next" id="siguiente"><span id="siguiente-nombre">Siguiente</span> <span aria-hidden="true">→</span></button>
+    </footer>
+  </div>
+  <dialog id="foto" aria-label="Imagen ampliada">
+    <button type="button" class="photo-close" aria-label="Cerrar imagen">×</button><img alt="">
+    <canvas class="radar-overlay" width="1536" height="1024" aria-hidden="true"></canvas>
+  </dialog>
+</body>
+</html>
+
+
+
+

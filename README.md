@@ -14,7 +14,7 @@
 
 *El brazo sostiene el radar sobre el cauce y permite mantener el gabinete junto al muro.*
 
-El radar mide la **distancia entre el sensor y la superficie**. Para expresar el nivel respecto a una referencia fija hay que conocer la altura de instalación sobre esa referencia y restarle la distancia medida. El equipo también registra velocidad superficial e intensidad de señal.
+El radar mide la distancia entre el sensor y la superficie. Para expresar el nivel respecto a una referencia fija hay que conocer la altura de instalación sobre esa referencia y restarle la distancia medida. El equipo también registra velocidad superficial e intensidad de señal.
 
 ### Estaciones en campo
 
@@ -59,7 +59,7 @@ El servidor PHP recibe la hora y la distancia. La tarjeta, el receptor y el tabl
 
 ## Siete días de medición
 
-Del 20 al 27 de noviembre de 2026, con una lectura cada cinco minutos, faltaron **41 registros** en la web y no hubo marcas de tiempo duplicadas. Para saber si esas lecturas se conservaron localmente falta contrastar el CSV con la microSD y la base de datos.
+Del 20 al 27 de noviembre de 2026, con una lectura cada cinco minutos, faltaron 41 registros en la web y no hubo marcas de tiempo duplicadas. Para saber si esas lecturas se conservaron localmente falta contrastar el CSV con la microSD y la base de datos.
 
 Podés reproducir el cálculo y regenerar el [gráfico diario](docs/figuras/recepcion.svg) desde la raíz con Python 3, sin instalar paquetes.
 
@@ -76,10 +76,10 @@ python3 herramientas/disponibilidad.py
 [Ver la presentación en GitHub Pages](https://mathiasag.github.io/Estacion-Mburicao/) · [Guía del tablero](docs/TABLERO.md)
 
 1. Abrí [index.html](index.html) desde la carpeta descargada.
-2. Elegí **Ensayo guardado** y seleccioná un intervalo.
+2. Elegí Ensayo guardado y seleccioná un intervalo.
 3. Acercá el gráfico, inspeccioná las lecturas con el cursor y exportá el período a CSV.
 
-El modo **En vivo** y el [monitor de la estación](web/index.html) consultan la fuente original del equipo. La estación se apagó en diciembre de 2026 según la bitácora. La falta de datos recientes puede reflejar ese estado.
+El modo En vivo y el [monitor de la estación](web/index.html) consultan la fuente original del equipo. La estación se apagó en diciembre de 2026 según la bitácora. La falta de datos recientes puede reflejar ese estado.
 
 ## Compilar el firmware
 

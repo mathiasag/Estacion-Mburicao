@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 320">
+<defs><linearGradient id="f"><stop stop-color="#07243d"/><stop offset="1" stop-color="#104c60"/></linearGradient><pattern id="p" width="32" height="32" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.3" fill="#77dcd8" opacity=".26"/></pattern></defs>
+<rect width="1100" height="320" rx="20" fill="url(#f)"/><rect x="661" width="439" height="320" fill="url(#p)"/>
+<g font-family="sans-serif"><text x="48" y="63" font-size="17" letter-spacing="4" fill="#6eeadc">FIUNA  /  INGENIERÍA MECATRÓNICA</text>
+<text x="44" y="148" font-size="58" font-weight="bold" fill="white">Estación Mburicaó</text>
+<text x="48" y="197" font-size="25" fill="#d2eef5">Monitoreo de nivel de agua por radar</text>
+<text x="48" y="266" font-size="18" fill="#6eeadc">ASUNCIÓN, PARAGUAY   ·   TELEMETRÍA AMBIENTAL</text></g>
+<path d="M998 258V52H805" stroke="#91b8ca" stroke-width="13" fill="none"/><path d="M996 135L915 54" stroke="#91b8ca" stroke-width="7"/>
+<rect x="782" y="54" width="84" height="44" rx="8" fill="#fff"/><rect x="797" y="98" width="54" height="10" rx="4" fill="#67edda"/>
+<path d="M824 108L745 244H903Z" fill="#62f8df" opacity=".12"/>
+<g fill="none" stroke="#6eeadc" stroke-width="4" stroke-linecap="round"><path d="M804 130Q824 144 844 130M788 155Q824 181 860 155M771 183Q824 220 877 183"/>
+<path d="M678 242q46 -18 92 0t92 0t92 0t92 0M678 268q46 -18 92 0t92 0t92 0t92 0"/></g></svg>
